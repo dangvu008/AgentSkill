@@ -1,8 +1,8 @@
 # Agent Skills
 
-**Production-grade engineering skills for AI coding agents.**
+**Professional Vibe Coding Hub — a virtual software team for AI coding agents.**
 
-Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.
+A universal, agent-agnostic system that operates like a professional software development team. 8 specialist agent roles with explicit handoff protocols, 20+ engineering skills, and architectural guardrails — giving any AI agent the speed of vibe coding with the rigor of a senior engineering team.
 
 ```
   DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
@@ -180,15 +180,22 @@ The commands above are the entry points. Under the hood, they activate these 20 
 
 ---
 
-## Agent Personas
+## The Team
 
-Pre-configured specialist personas for targeted reviews:
+8 specialist agent roles that cover the full software development lifecycle:
 
-| Agent | Role | Perspective |
-|-------|------|-------------|
-| [code-reviewer](agents/code-reviewer.md) | Senior Staff Engineer | Five-axis code review with "would a staff engineer approve this?" standard |
-| [test-engineer](agents/test-engineer.md) | QA Specialist | Test strategy, coverage analysis, and the Prove-It pattern |
-| [security-auditor](agents/security-auditor.md) | Security Engineer | Vulnerability detection, threat modeling, OWASP assessment |
+| Role | Agent | Responsibility |
+|------|-------|---------------|
+| 🎯 Orchestrator | [tech-lead](agents/tech-lead.md) | Triage requests, delegate to specialists, coordinate handoffs, resolve conflicts |
+| 💡 Product | [product-thinker](agents/product-thinker.md) | Requirements analysis, feature scoping, user-centered thinking |
+| 🏗️ Architecture | [architect](agents/architect.md) | Domain maps, system design, ADRs, layer enforcement |
+| 👀 Quality | [code-reviewer](agents/code-reviewer.md) | Five-axis code review, change sizing, "would a staff engineer approve this?" |
+| 🧪 Testing | [test-engineer](agents/test-engineer.md) | Test strategy, coverage analysis, the Prove-It pattern |
+| 🔒 Security | [security-auditor](agents/security-auditor.md) | Vulnerability detection, threat modeling, OWASP assessment |
+| 🗄️ Data | [database-engineer](agents/database-engineer.md) | Schema design, safe migrations, query optimization |
+| 🚀 Operations | [devops-engineer](agents/devops-engineer.md) | CI/CD pipelines, deployment, monitoring, incident response |
+
+Agents coordinate through defined [protocols](protocols/) — team workflow, handoff contracts, escalation rules, and conflict resolution.
 
 ---
 
@@ -202,6 +209,8 @@ Quick-reference material that skills pull in when needed:
 | [security-checklist.md](references/security-checklist.md) | Pre-commit checks, auth, input validation, headers, CORS, OWASP Top 10 |
 | [performance-checklist.md](references/performance-checklist.md) | Core Web Vitals targets, frontend/backend checklists, measurement commands |
 | [accessibility-checklist.md](references/accessibility-checklist.md) | Keyboard nav, screen readers, visual design, ARIA, testing tools |
+| [code-maxims.md](references/code-maxims.md) | Semantic naming, micro-files (350 max), type-first, header docs, layer rules |
+| [domain-map-template.md](references/domain-map-template.md) | Domain boundary template, layer contracts, refusal rules |
 
 ---
 
@@ -240,7 +249,21 @@ Every skill follows a consistent anatomy:
 
 ```
 agent-skills/
-├── skills/                            # 20 core skills (SKILL.md per directory)
+├── agents/                            # 8 specialist agent roles
+│   ├── tech-lead.md                   #   🎯 Orchestrator
+│   ├── product-thinker.md             #   💡 Product
+│   ├── architect.md                   #   🏗️ Architecture
+│   ├── code-reviewer.md               #   👀 Quality
+│   ├── test-engineer.md               #   🧪 Testing
+│   ├── security-auditor.md            #   🔒 Security
+│   ├── database-engineer.md           #   🗄️ Data
+│   └── devops-engineer.md             #   🚀 Operations
+├── protocols/                         # Team coordination
+│   ├── team-workflow.md               #   SDLC flow (LITE/MED/HEAVY)
+│   ├── handoff.md                     #   Agent-to-agent contracts
+│   ├── escalation.md                  #   When to ask the human
+│   └── conflict-resolution.md         #   Resolving disagreements
+├── skills/                            # 20+ engineering skills
 │   ├── idea-refine/                   #   Define
 │   ├── spec-driven-development/       #   Define
 │   ├── planning-and-task-breakdown/   #   Plan
@@ -253,17 +276,15 @@ agent-skills/
 │   ├── browser-testing-with-devtools/ #   Verify
 │   ├── debugging-and-error-recovery/  #   Verify
 │   ├── code-review-and-quality/       #   Review
-│   ├── code-simplification/          #   Review
+│   ├── code-simplification/           #   Review
 │   ├── security-and-hardening/        #   Review
 │   ├── performance-optimization/      #   Review
 │   ├── git-workflow-and-versioning/   #   Ship
 │   ├── ci-cd-and-automation/          #   Ship
 │   ├── deprecation-and-migration/     #   Ship
 │   ├── documentation-and-adrs/        #   Ship
-│   ├── shipping-and-launch/           #   Ship
-│   └── using-agent-skills/            #   Meta: how to use this pack
-├── agents/                            # 3 specialist personas
-├── references/                        # 4 supplementary checklists
+│   └── shipping-and-launch/           #   Ship
+├── references/                        # 6 supplementary checklists
 ├── hooks/                             # Session lifecycle hooks
 ├── .claude/commands/                  # 7 slash commands
 └── docs/                              # Setup guides per tool
@@ -273,11 +294,16 @@ agent-skills/
 
 ## Why Agent Skills?
 
-AI coding agents default to the shortest path - which often means skipping specs, tests, security reviews, and the practices that make software reliable. Agent Skills gives agents structured workflows that enforce the same discipline senior engineers bring to production code.
+AI coding agents default to the shortest path — which often means skipping specs, tests, security reviews, and the practices that make software reliable. A single agent working alone produces prototype-quality code. **A coordinated team of specialist agents produces production-quality software.**
 
-Each skill encodes hard-won engineering judgment: *when* to write a spec, *what* to test, *how* to review, and *when* to ship. These aren't generic prompts - they're the kind of opinionated, process-driven workflows that separate production-quality work from prototype-quality work.
+Agent Skills gives you a virtual dev team:
 
-Skills bake in best practices from Google's engineering culture — including concepts from [Software Engineering at Google](https://abseil.io/resources/swe-book) and Google's [engineering practices guide](https://google.github.io/eng-practices/). You'll find Hyrum's Law in API design, the Beyonce Rule and test pyramid in testing, change sizing and review speed norms in code review, Chesterton's Fence in simplification, trunk-based development in git workflow, Shift Left and feature flags in CI/CD, and a dedicated deprecation skill treating code as a liability. These aren't abstract principles — they're embedded directly into the step-by-step workflows agents follow.
+- **Specialist roles** that mirror a real engineering team — Product, Architecture, Building, Testing, Review, Security, Data, Operations
+- **Coordination protocols** that prevent the context loss and role confusion that plague multi-agent workflows
+- **Engineering skills** that encode hard-won judgment: *when* to write a spec, *what* to test, *how* to review, and *when* to ship
+- **Architectural guardrails** — Domain Maps, Code Maxims, Socratic Gates, ACE Tiers — that prevent the common failure modes of unstructured AI-generated code
+
+Best practices are baked in from Google's engineering culture — including concepts from [Software Engineering at Google](https://abseil.io/resources/swe-book) and Google's [engineering practices guide](https://google.github.io/eng-practices/). Hyrum's Law in API design, the Beyonce Rule in testing, Chesterton's Fence in simplification, trunk-based development, Shift Left CI/CD, and more — embedded directly into the step-by-step workflows agents follow.
 
 ---
 
@@ -292,3 +318,4 @@ See [docs/skill-anatomy.md](docs/skill-anatomy.md) for the format specification 
 ## License
 
 MIT - use these skills in your projects, teams, and tools.
+# AgentSkill
